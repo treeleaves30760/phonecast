@@ -63,13 +63,14 @@ class WiFiCapture(CaptureSource):
         buf_ns = self.buffer_ms * 1_000_000          # min-threshold: start rendering after this much is buffered
         max_ns = self.buffer_ms * 1_000_000 * 2       # max-size: total buffer capacity (2x threshold)
 
-        # Video pipeline: jitter buffer → native macOS renderer
+        # Video pipeline: jitter buffer → OpenGL renderer
         # - queue acts as jitter buffer: accumulates min-threshold before rendering
-        # - osxvideosink sync=true: render at correct timestamps (smooth, steady FPS)
-        # - The buffer absorbs WiFi jitter so rendering never stalls or rushes
+        # - glimagesink: handles dynamic resolution changes (orientation rotation)
+        #   without crashing, and preserves aspect ratio during window resize.
+        #   osxvideosink crashes (SIGSEGV in showFrame:) on resolution changes.
         video_sink = (
             f"queue max-size-time={max_ns} min-threshold-time={buf_ns} ! "
-            "osxvideosink sync=true"
+            "glimagesink sync=true"
         )
 
         # Audio pipeline: matching jitter buffer → native macOS audio
