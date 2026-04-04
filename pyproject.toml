@@ -24,3 +24,4 @@ dev = [
 
 [project.scripts]
 iphone-mirror = "iphone_mirror.cli:main"
+iphone-mirror-gui = "iphone_mirror.gui:launch_gui"

@@ -67,6 +67,9 @@ def main(argv: list[str] | None = None) -> None:
         help=f"MJPEG stream port (default: {OBS_STREAM_PORT})",
     )
 
+    # --- gui ---
+    subparsers.add_parser("gui", help="Launch graphical interface")
+
     # --- wifi ---
     wifi_parser = subparsers.add_parser(
         "wifi", help="WiFi AirPlay capture (iPhone stays usable for gaming)",
@@ -94,7 +97,10 @@ def main(argv: list[str] | None = None) -> None:
         parser.print_help()
         sys.exit(1)
 
-    if args.command == "devices":
+    if args.command == "gui":
+        from iphone_mirror.gui import launch_gui
+        launch_gui()
+    elif args.command == "devices":
         from iphone_mirror.device import print_devices
         print_devices()
     elif args.command == "usb":

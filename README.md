@@ -8,6 +8,7 @@ Mirror your iPhone screen to OBS Studio for streaming or recording. Supports bot
 - **WiFi mode** -- Capture via AirPlay (UxPlay), iPhone stays fully usable (great for gaming)
 - **Multiple outputs** -- Preview window, MJPEG HTTP stream, or OBS Virtual Camera
 - **Aspect ratio preservation** -- Automatic letterbox/pillarbox scaling
+- **GUI interface** -- Graphical interface for non-technical users, with device auto-detection, dependency checking, and settings persistence
 
 ## Architecture
 
@@ -61,6 +62,19 @@ uv sync
 ```
 
 ## Usage
+
+### GUI Mode (Recommended for beginners)
+
+```bash
+uv run iphone-mirror gui
+```
+
+The GUI provides:
+- Mode selection (USB / WiFi) with all options
+- Device auto-detection for USB mode
+- System dependency checker (ffmpeg, uxplay, OBS)
+- Real-time log and FPS display
+- Settings save/load
 
 ### List available capture devices
 
@@ -135,6 +149,12 @@ iphone_mirror/
     preview.py         # OpenCV preview window
     stream.py          # MJPEG HTTP stream server
     virtual_camera.py  # OBS Virtual Camera via pyvirtualcam
+  gui/
+    app.py             # Main GUI window (tkinter)
+    settings.py        # User settings persistence (JSON)
+    threading_bridge.py # Pipeline thread management
+    frames/            # USB / WiFi option panels
+    widgets/           # Reusable widgets (log, status, device picker, dep checker)
   cli.py               # CLI entry point (argparse)
   config.py            # Default configuration constants
   device.py            # AVFoundation device discovery
