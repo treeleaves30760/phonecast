@@ -12,7 +12,18 @@ fi
 echo "Installing system dependencies via Homebrew..."
 
 # ffmpeg - USB capture via avfoundation
-brew install ffmpeg
+if command -v ffmpeg &>/dev/null; then
+    echo "ffmpeg is already installed, skipping."
+else
+    brew install ffmpeg
+fi
+
+# If ffmpeg-full is installed instead of ffmpeg, GStreamer's libav plugin
+# won't find libraries at /opt/homebrew/opt/ffmpeg/. Create a symlink.
+if [ -d "/opt/homebrew/opt/ffmpeg-full" ] && [ ! -e "/opt/homebrew/opt/ffmpeg" ]; then
+    echo "Detected ffmpeg-full — creating symlink for GStreamer compatibility..."
+    ln -sf /opt/homebrew/opt/ffmpeg-full /opt/homebrew/opt/ffmpeg
+fi
 
 # GStreamer (single formula, includes plugins) - required by UxPlay
 brew install pkg-config gstreamer
