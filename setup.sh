@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-echo "=== iPhone Mirror OBS - System Dependencies Setup ==="
+echo "=== PhoneCast - System Dependencies Setup ==="
 
 # Check for Homebrew
 if ! command -v brew &>/dev/null; then
@@ -58,4 +58,4 @@ echo "To install Python dependencies:"
 echo "  uv sync"
 echo ""
 echo "To run:"
-echo "  uv run iphone-mirror --help"
+echo "  uv run phonecast --help"

@@ -1,4 +1,4 @@
-"""Graphical user interface for iPhone Mirror OBS."""
+"""Graphical user interface for PhoneCast."""
 
 import os
 import sys

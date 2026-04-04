@@ -1,6 +1,6 @@
-# iPhone Mirror OBS
+# PhoneCast
 
-Mirror your iPhone screen to OBS Studio for streaming or recording. Supports both USB and WiFi (AirPlay) capture modes.
+Cast your iPhone screen to OBS Studio for streaming or recording. Supports both USB and WiFi (AirPlay) capture modes.
 
 ## Features
 
@@ -66,7 +66,7 @@ uv sync
 ### GUI Mode (Recommended for beginners)
 
 ```bash
-uv run iphone-mirror gui
+uv run phonecast gui
 ```
 
 The GUI provides:
@@ -79,7 +79,7 @@ The GUI provides:
 ### List available capture devices
 
 ```bash
-uv run iphone-mirror devices
+uv run phonecast devices
 ```
 
 ### USB Mode
@@ -88,22 +88,22 @@ Connect your iPhone via USB cable and trust the computer.
 
 ```bash
 # Auto-detect iPhone, default 2560x1440 @ 30fps
-uv run iphone-mirror usb
+uv run phonecast usb
 
 # Custom resolution and frame rate
-uv run iphone-mirror usb --resolution 1920x1080 --fps 60
+uv run phonecast usb --resolution 1920x1080 --fps 60
 
 # Specify device index manually
-uv run iphone-mirror usb --device 0
+uv run phonecast usb --device 0
 
 # Output to OBS Virtual Camera (instead of MJPEG stream)
-uv run iphone-mirror usb --virtualcam
+uv run phonecast usb --virtualcam
 
 # Disable preview window
-uv run iphone-mirror usb --no-preview
+uv run phonecast usb --no-preview
 
 # Change MJPEG stream port
-uv run iphone-mirror usb --stream-port 9999
+uv run phonecast usb --stream-port 9999
 ```
 
 **OBS Setup (USB + MJPEG stream):**
@@ -117,19 +117,19 @@ iPhone stays fully usable during mirroring -- ideal for mobile gaming.
 
 ```bash
 # Start AirPlay receiver with default settings
-uv run iphone-mirror wifi
+uv run phonecast wifi
 
 # Custom AirPlay name and resolution
-uv run iphone-mirror wifi --name "MyReceiver" --resolution 1280x720
+uv run phonecast wifi --name "MyReceiver" --resolution 1280x720
 
 # Adjust jitter buffer (increase if video is stuttery)
-uv run iphone-mirror wifi --buffer 5000
+uv run phonecast wifi --buffer 5000
 ```
 
 **Connect from iPhone:**
 1. Open Control Center
 2. Tap Screen Mirroring
-3. Select "iPhone-Mirror" (or your custom name)
+3. Select "PhoneCast" (or your custom name)
 
 **OBS Setup (WiFi mode):**
 1. Add Source -> macOS Screen Capture

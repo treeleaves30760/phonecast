@@ -11,7 +11,7 @@ from iphone_mirror.capture.base import Output
 class PreviewOutput(Output):
     """Display frames in an OpenCV window."""
 
-    WINDOW_NAME = "iPhone Mirror"
+    WINDOW_NAME = "PhoneCast"
 
     def __init__(self) -> None:
         self._running = True

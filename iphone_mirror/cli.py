@@ -1,4 +1,4 @@
-"""CLI entry point for iphone-mirror."""
+"""CLI entry point for phonecast."""
 
 import argparse
 import signal
@@ -26,8 +26,8 @@ def _parse_resolution(value: str) -> tuple[int, int]:
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
-        prog="iphone-mirror",
-        description="Mirror iPhone screen to OBS",
+        prog="phonecast",
+        description="Cast your iPhone screen to OBS",
     )
     subparsers = parser.add_subparsers(dest="command")
 
@@ -121,7 +121,7 @@ def _cmd_usb(args: argparse.Namespace) -> None:
         if device_index is None:
             print(
                 "No iPhone found. Connect via USB and trust this computer.\n"
-                "Use 'iphone-mirror devices' to list available devices.",
+                "Use 'phonecast devices' to list available devices.",
                 file=sys.stderr,
             )
             sys.exit(1)

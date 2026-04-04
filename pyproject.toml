@@ -1,7 +1,7 @@
 [project]
-name = "iphone-mirror-obs"
+name = "phonecast"
 version = "0.1.0"
-description = "Mirror iPhone screen to OBS via virtual camera (USB & WiFi/AirPlay)"
+description = "Cast your iPhone screen to OBS Studio for streaming and recording (USB & WiFi/AirPlay)"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
@@ -23,5 +23,5 @@ dev = [
 ]
 
 [project.scripts]
-iphone-mirror = "iphone_mirror.cli:main"
-iphone-mirror-gui = "iphone_mirror.gui:launch_gui"
+phonecast = "iphone_mirror.cli:main"
+phonecast-gui = "iphone_mirror.gui:launch_gui"

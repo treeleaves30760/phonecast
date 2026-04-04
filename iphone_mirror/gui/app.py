@@ -22,7 +22,7 @@ from iphone_mirror.gui.widgets.status_bar import StatusBar
 
 
 class MirrorApp(tk.Tk):
-    """iPhone Mirror OBS main window."""
+    """PhoneCast main window."""
 
     def __init__(self) -> None:
         super().__init__()

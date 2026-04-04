@@ -1,1 +1,1 @@
-"""iPhone Mirror OBS - Mirror iPhone screen to OBS virtual camera."""
+"""PhoneCast - Cast your iPhone screen to OBS for streaming and recording."""
