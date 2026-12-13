@@ -169,5 +169,5 @@ class WiFiCapture(CaptureSource):
                 print("UxPlay process ended.", file=sys.stderr)
                 break
             self._stopped.wait(timeout=1.0)
-        return
-        yield  # Make this a generator
+        # Keep the wait lazy and satisfy CaptureSource without emitting a frame.
+        yield from ()
